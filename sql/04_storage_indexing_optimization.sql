@@ -877,7 +877,7 @@ WHERE object_schema = DATABASE();
 -- 8.5 Buffer-pool efficiency since server start (hit ratio should be > 99% on a warm cache)
 SELECT ROUND(100 * (1 - reads.v / NULLIF(requests.v, 0)), 3) AS buffer_pool_hit_pct
 FROM (SELECT VARIABLE_VALUE + 0 AS v FROM performance_schema.global_status
-      WHERE VARIABLE_NAME = 'Innodb_buffer_pool_reads') reads,
+      WHERE VARIABLE_NAME = 'Innodb_buffer_pool_reads') `reads`,
      (SELECT VARIABLE_VALUE + 0 AS v FROM performance_schema.global_status
       WHERE VARIABLE_NAME = 'Innodb_buffer_pool_read_requests') requests;
 

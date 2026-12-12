@@ -6,10 +6,10 @@
  Prerequisites: mysql / mysqldump / mysqlbinlog on PATH, binary logging enabled (log_bin=ON),
  $env:DB_PASSWORD set. Run ONLY against a development server.
 
- Usage:  .\scripts\recovery_drill.ps1 -BinlogDir "C:\ProgramData\MySQL\MySQL Server 8.0\Data"
+ Usage:  .\scripts\recovery_drill.ps1 -BinlogDir "C:\\ProgramData\\MySQL\\MySQL Server 8.4\\Data\\"
 #>
 param(
-    [string]$BinlogDir = "C:\ProgramData\MySQL\MySQL Server 8.0\Data",
+    [string]$BinlogDir = "C:\\ProgramData\\MySQL\\MySQL Server 8.4\\Data\\",
     [string]$User = "root",
     [string]$Db = "ecommerce_adbms",
     [string]$Backup = "backup_full.sql"
