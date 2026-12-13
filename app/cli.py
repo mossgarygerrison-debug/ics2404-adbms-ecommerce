@@ -2,7 +2,7 @@ import argparse
 import sys
 from typing import Any, Sequence
 
-from app import perf, txn
+from app import block6, perf, txn
 from app.db import format_ascii_table, get_connection, run_with_retry
 
 
@@ -105,7 +105,7 @@ def cmd_revenue(_args: argparse.Namespace) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ecommerce-cli",
-        description="CLI client for the E-Commerce Store & Inventory ADBMS (Blocks 1-5).",
+        description="CLI client for the E-Commerce Store & Inventory ADBMS (Blocks 1-6).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -131,6 +131,8 @@ def build_parser() -> argparse.ArgumentParser:
     # Block 5: transactions & concurrency (txn-demo, stress, verify, journal,
     #          place-order, cancel-order, transfer)
     txn.register(sub)
+    # Block 6: distributed replication, warehouse ETL, XML export, rebalancing & API
+    block6.register(sub)
 
     return parser
 
